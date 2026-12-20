@@ -50,7 +50,7 @@ const MENU_NL: Menu = {
             ]
         },
         {
-            name: "OESTERS, KAVIAAR, GANZELEVER en KROKETTEN",
+            name: "OESTERS, KAVIAAR, GANZENLEVER en KROKETTEN",
             dishes: [
                 { name: "Gilardeau n° 3", price: 4.5, unit: "per stuk" },
                 { name: "Marennes d’Olérons n° 3", price: 3, unit: "per stuk" },
@@ -129,7 +129,7 @@ const MENU_NL: Menu = {
             dishes: [
                 { name: "Warme burrata met tomaat", price: 16 },
                 { name: "Quiche met boschampignons en truffel", price: 17 },
-                { name: "Rouillade van aubergine", price: 15 },
+                { name: "Rollade van aubergine", price: 15 },
                 { name: "Truffelravioli met morilles", price: 18.5 }
             ]
         },
@@ -246,7 +246,7 @@ const MENU_FR: Menu = {
             dishes: [
                 { name: "Burrata chaude à la tomate", price: 16 },
                 { name: "Quiche aux champignons des bois et à la truffe", price: 17 },
-                { name: "Rouillade d’aubergines", price: 15 },
+                { name: "Roulade d’aubergine", price: 15 },
                 { name: "Ravioles à la truffe et aux morilles", price: 18.5 }
             ]
         },
