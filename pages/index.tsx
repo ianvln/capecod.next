@@ -1,10 +1,15 @@
 import type { NextPage } from 'next'
 import Image from 'next/image'
 import { CONTACT } from '../api/contact'
-import { OPENING_HOURS } from '../api/openinghours'
+import {
+  OPENING_HOURS,
+  OPENING_HOURS_BY_DATE_XMAS_BREAK_1,
+  OPENING_HOURS_BY_DATE_XMAS_BREAK_2
+} from '../api/openinghours'
 import heroImage from '../assets/background.jpg'
 import logo from '../assets/capecod-white.svg'
 import OpeningHours from '../components/contact/OpeningHours'
+import OpeningHoursByDate from '../components/contact/OpeningHoursByDate'
 import OpenStatus from '../components/contact/OpenStatus'
 import Reveal from '../components/general/reveal/Reveal'
 import Footer from '../components/layout/Footer'
@@ -13,11 +18,23 @@ import MenuCard from '../components/menu/MenuCard'
 import Offer from '../components/offer/Offer'
 import StructuredData from '../components/seo/StructuredData'
 import { useTranslation } from '../i18n/useTranslation'
+import useShopTime from '../effects/general/useShopTime'
 import { MENUS, SHOW_MENU } from '../types/Menu'
 import styles from '../styles/Home.module.scss'
 
 const Home: NextPage = () => {
   const { t, locale } = useTranslation()
+  const now = useShopTime()
+  const holidayOpeningHours = [
+    ...OPENING_HOURS_BY_DATE_XMAS_BREAK_1,
+    ...OPENING_HOURS_BY_DATE_XMAS_BREAK_2
+  ]
+  const showXmasBreak1 = now !== null &&
+    now.dateISO >= '2026-12-21' &&
+    now.dateISO <= '2026-12-27'
+  const showXmasBreak2 = now !== null &&
+    now.dateISO >= '2026-12-28' &&
+    now.dateISO <= '2027-01-03'
 
   return (
     <>
@@ -35,7 +52,7 @@ const Home: NextPage = () => {
             <h1 className={styles.heroTitle}>Cape Cod</h1>
             <p className={styles.heroWelcome}>{t.hero.welcome}</p>
             <p className={styles.heroTagline}>{t.hero.tagline}</p>
-            <OpenStatus openingHours={OPENING_HOURS} />
+            <OpenStatus openingHours={OPENING_HOURS} openingHoursByDate={holidayOpeningHours} />
             <div className={styles.actions}>
               <a href="#openinghours" className="button button-primary">{t.hero.ctaHours}</a>
               <a href={CONTACT.phoneHref} className="button button-ghost">{t.hero.ctaCall} · {CONTACT.phone}</a>
@@ -76,10 +93,20 @@ const Home: NextPage = () => {
             <Reveal>
               <p className="eyebrow">{t.openingHours.eyebrow}</p>
               <h2 id="hours-title" className={styles.sectionTitle}>{t.openingHours.title}</h2>
-              <OpenStatus openingHours={OPENING_HOURS} className={styles.hoursStatus} />
+              <OpenStatus
+                openingHours={OPENING_HOURS}
+                openingHoursByDate={holidayOpeningHours}
+                className={styles.hoursStatus}
+              />
             </Reveal>
             <Reveal className={styles.hoursCard} delay={120}>
-              <OpeningHours openingHours={OPENING_HOURS} />
+              {showXmasBreak1 ? (
+                <OpeningHoursByDate openingHours={OPENING_HOURS_BY_DATE_XMAS_BREAK_1} />
+              ) : showXmasBreak2 ? (
+                <OpeningHoursByDate openingHours={OPENING_HOURS_BY_DATE_XMAS_BREAK_2} />
+              ) : (
+                <OpeningHours openingHours={OPENING_HOURS} />
+              )}
             </Reveal>
           </div>
         </section>

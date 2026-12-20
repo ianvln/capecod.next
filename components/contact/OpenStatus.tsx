@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { OpeningHour } from "../../api/openinghours";
+import { OpeningHour, OpeningHourByDate } from "../../api/openinghours";
 import useShopTime from "../../effects/general/useShopTime";
 import { useTranslation } from "../../i18n/useTranslation";
 import { Day, DAY_KEYS, getOpenStatus } from "../../types/general/util/time/time";
@@ -7,11 +7,12 @@ import styles from './OpenStatus.module.scss';
 
 interface OpenStatusProps {
     openingHours: Record<Day, OpeningHour>;
+    openingHoursByDate?: readonly OpeningHourByDate[];
     className?: string;
 }
 
 /** "Open now · until 18:30" style badge, computed in the shop's time zone. Renders only on the client. */
-const OpenStatus = ({ openingHours, className }: OpenStatusProps) => {
+const OpenStatus = ({ openingHours, openingHoursByDate, className }: OpenStatusProps) => {
     const { t } = useTranslation();
     const now = useShopTime();
 
@@ -19,7 +20,7 @@ const OpenStatus = ({ openingHours, className }: OpenStatusProps) => {
         return <span className={classNames(styles.status, styles.placeholder, className)} aria-hidden />;
     }
 
-    const status = getOpenStatus(openingHours, now);
+    const status = getOpenStatus(openingHours, now, openingHoursByDate);
     const messages = t.openingHours.status;
 
     let label = messages.closed;

@@ -10,6 +10,7 @@ const useShopTime = (): ShopTime | null => {
 
     useEffect(() => {
         const update = () => setNow(getShopTime());
+        //const update = () => setNow(getShopTime(new Date('2026-12-25T12:00:00+01:00')));
         update();
         const interval = window.setInterval(update, 60_000);
         return () => window.clearInterval(interval);
